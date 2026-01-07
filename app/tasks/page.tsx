@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo } from "react";
+import { Suspense, useMemo } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -11,6 +11,14 @@ import { CURRENT_USER, Task, tasks } from "@/lib/mockData";
 type Filter = "all" | "assignedToMe" | "assignedByMe";
 
 export default function TasksPage() {
+  return (
+    <Suspense fallback={<div className="flex h-24 items-center justify-center text-sm text-muted-foreground">Loading tasks...</div>}>
+      <TasksContent />
+    </Suspense>
+  );
+}
+
+function TasksContent() {
   const searchParams = useSearchParams();
   const router = useRouter();
   const active = (searchParams.get("filter") as Filter) ?? "all";
