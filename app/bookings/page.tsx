@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { Suspense, useMemo, useState } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
@@ -30,6 +30,14 @@ import {
 const statusFilters: Array<BookingStatus | "all"> = ["upcoming", "running", "past", "all"];
 
 export default function BookingsPage() {
+  return (
+    <Suspense fallback={<div className="flex h-32 items-center justify-center text-sm text-muted-foreground">Loading bookings...</div>}>
+      <BookingsContent />
+    </Suspense>
+  );
+}
+
+function BookingsContent() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const [allBookings, setAllBookings] = useState<Booking[]>(initialBookings);
